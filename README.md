@@ -40,7 +40,7 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.2.0 (2026-12-02)
 * (bluefox) All nine widgets were ported to vis-2 as React widgets, without jQuery, spectrum, jscolor and farbtastic
 * (bluefox) The widgets of a vis-1 project keep all their settings: same widget ids, same attribute names
 * (bluefox) The CT indicator is a React widget as well, although its vis-1 template is marked with `data-vis-2-ignore`
