@@ -40,6 +40,9 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (bluefox) The logo was resized to 512x512, as the repository checker requires
+
 ### 2.2.0 (2026-12-02)
 * (bluefox) All nine widgets were ported to vis-2 as React widgets, without jQuery, spectrum, jscolor and farbtastic
 * (bluefox) The widgets of a vis-1 project keep all their settings: same widget ids, same attribute names
