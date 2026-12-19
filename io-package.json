@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-colorpicker",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "news": {
+      "2.2.1": {
+        "en": "The logo was resized to 512x512, as the repository checker requires\nThe adapter can no longer be installed from GitHub, because the vis-2 widgets have to be built first. Install it from npm",
+        "de": "Das Logo wurde auf 512x512 verkleinert, wie es der Repository-Checker verlangt\nDer Adapter kann nicht mehr von GitHub installiert werden, weil die vis-2-Widgets erst gebaut werden müssen. Bitte von npm installieren",
+        "ru": "Размер логотипа был изменен до 512x512, как того требует программа проверки репозитория\nАдаптер больше нельзя установить с GitHub, потому что сначала необходимо собрать виджеты vis-2. Установите его из npm",
+        "pt": "O logotipo foi redimensionado para 512x512, conforme exigido pelo verificador de repositórios\nO adaptador não pode mais ser instalado a partir do GitHub, porque os widgets vis-2 precisam ser compilados primeiro. Instale-o a partir do npm",
+        "nl": "Het formaat van het logo is aangepast naar 512 x 512, zoals vereist voor de controle van de repository\nDe adapter kan niet langer vanaf GitHub worden geïnstalleerd, omdat de vis-2-widgets eerst moeten worden gebouwd. Installeer het vanaf npm",
+        "fr": "Le logo a été redimensionné en 512x512, comme l'exige le vérificateur de dépôt\nL'adaptateur ne peut plus être installé depuis GitHub, car les widgets vis-2 doivent d'abord être compilés. Installez-le depuis npm",
+        "it": "Il logo è stato ridimensionato a 512x512, come richiesto dal controllo del repository\nL'adattatore non può più essere installato da GitHub, perché i widget vis-2 devono prima essere compilati. Installarlo da npm",
+        "es": "El logotipo se redimensionó a 512x512, como exige el comprobador de repositorios\nEl adaptador ya no se puede instalar desde GitHub, porque primero hay que compilar los widgets vis-2. Instálelo desde npm",
+        "pl": "Rozmiar logo zmieniono na 512x512, zgodnie z wymaganiami narzędzia do sprawdzania repozytorium\nAdaptera nie można już zainstalować z GitHub, ponieważ widżety vis-2 muszą najpierw zostać zbudowane. Zainstaluj go z npm",
+        "uk": "Розмір логотипу був змінений до 512x512, як вимагає перевірка сховища\nАдаптер більше не можна встановити з GitHub, тому що спочатку потрібно побудувати віджети vis-2. Встановіть його з npm",
+        "zh-cn": "根据存储库检查器的要求，徽标大小调整为 512x512\n无法再从 GitHub 安装适配器，因为必须先构建 vis-2 小部件。从 npm 安装它"
+      },
       "2.2.0": {
         "en": "All nine widgets were ported to vis-2 as React widgets, without jQuery, spectrum, jscolor and farbtastic\nThe widgets of a vis-1 project keep all their settings: same widget ids, same attribute names\nThe CT indicator is a React widget as well, although its vis-1 template is marked with `data-vis-2-ignore`\nAdded the setting \"Picker in the widget\", which shows the colour picker instead of a small colour box\nAdded \"Unit\" (mired or Kelvin) and the range \"Warmest\"/\"Coldest\" to the two color temperature widgets\nThe gamut letters A, B and C are recognized now, not only the model ids of the lamps\nThe pickers follow touch and pen, and they no longer re-compute the whole colour field on every change\nThe colour is only written every 200 ms while dragging, and once more when the pointer is released\nThe widget settings are translated in eleven languages\nAdded documentation with screenshots for every widget (English and German)\nFixed the color wheel: it really writes and reads hue/saturation/brightness now\nFixed the divisor of the Philips HUE widget, the rounding of saturation and lightness of the spectrum, and the hue, which was written as text\n\"level\" is only sent to a HUE lamp if a Level ID is configured, so a colour change does not set the brightness\nUpdated the CI to the current ioBroker actions and added a CodeQL workflow",
         "de": "Alle neun Widgets wurden als React-Widgets auf Vis-2 portiert, ohne jQuery, Spectrum und Farbtastic\nDie Widgets eines Vis-1-Projekts behalten alle Einstellungen: Widget-IDs, Attributnamen\nDer CT-Indikator ist auch ein React-Widget, obwohl die Vis-1-Vorlage mit `data-vis-2-ignore` markiert ist\nDie Einstellung „Auswahl im Widget“ zeigt den Farbwähler statt einer kleinen Box an\n„Einheit“ (Mired oder Kelvin) und „wärmste“ /\"kälteste“ zu den beiden Farbtemperatur-Widgets hinzugefügt\nDie Farbskalen A, B und C werden jetzt erkannt, nicht nur die Lampen-IDs\nDie Pflücker folgen Touch & Pen und berechnen nicht mehr bei jeder Änderung das Farbfeld neu\nDie Farbe wird beim Ziehen nur alle 200 ms geschrieben und noch einmal, wenn der Zeiger losgelassen wird\nDie Widget-Einstellungen sind in elf Sprachen übersetzt\nDokumentation mit Screenshots für jedes Widget hinzugefügt (Englisch und Deutsch)\nDas Farbrad wurde repariert: Es schreibt und liest jetzt Farbton/Sättigung\nDer Divisor des Philips HUE-Widgets, die Rundung von Sättigung und Helligkeit des Spektrums und der Farbton wurden als Text korrigiert\n„Level“ wird nur an HUE-Lampen gesendet, wenn eine Level-ID konfiguriert ist, also kein Farbwechsel\nCI auf aktuelle ioBroker-Aktionen und CodeQL-Workflow aktualisiert",
@@ -63,11 +76,6 @@
         "en": "add homematic colorpicker",
         "de": "add homematic colorpicker",
         "ru": "add homematic colorpicker"
-      },
-      "1.0.2": {
-        "en": "Fix Philips HUE Colorpicker",
-        "de": "Fix Philips HUE Colorpicker",
-        "ru": "Fix Philips HUE Colorpicker"
       }
     },
     "titleLang": {

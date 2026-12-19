@@ -40,7 +40,7 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.2.1 (2026-12-19)
 * (bluefox) The logo was resized to 512x512, as the repository checker requires
 * (bluefox) The adapter can no longer be installed from GitHub, because the vis-2 widgets have to be built first. Install it from npm
 
