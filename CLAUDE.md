@@ -43,31 +43,43 @@ not a string). That is the whole migration mechanism, and it only works while th
 ## Commands
 
 ```bash
-npm run build          # npm i in src-widgets + tsc + vite build + copy to widgets/vis-2-widgets-colorpicker
-npm run tsc            # type-check src-widgets only
-npm run check-widgets  # validate the widget declarations against the vis-1 templates and the translations
-npm run preview        # vite dev server with a stub of vis-2 - shows all widgets without an ioBroker
-npm run screenshots    # render docs/img/*.png and src-widgets/public/img/prev_*.png with a headless Chrome
-npm run lint           # eslint with @iobroker/eslint-config
-npm test               # mocha --exit -> test/testPackageFiles.js (package/io-package validation)
-npm run npm            # install in root and src-widgets
-npm run release-patch  # release-script; runs lint before the check and build before the commit
+npm run build            # tsx tasks.ts: npm i in src-widgets + tsc + vite build + copy to widgets/vis-2-widgets-colorpicker
+npm run check            # type-check tasks.ts (tsconfig.json of the root) and src-widgets
+npm run tsc              # type-check src-widgets only
+npm run check-widgets    # validate the widget declarations against the vis-1 templates and the translations
+npm run preview          # vite dev server with a stub of vis-2 - shows all widgets without an ioBroker
+npm run screenshots      # render docs/img/*.png and src-widgets/public/img/prev_*.png with a headless Chrome
+npm run lint             # eslint with @iobroker/eslint-config, including tasks.ts and test/
+npm test                 # test:unit (= check-widgets) + test:package (test/package.js, package/io-package validation)
+npm run test:integration # test/widgets.js: the built widget set against io-package.json, needs a build first
+npm run npm              # install in root and src-widgets
+npm run release-patch    # release-script; runs lint before the check and build before the commit
 ```
 
-`npm run build` must not be replaced by a plain vite build: `tasks.js` deletes **only**
+`npm run build` must not be replaced by a plain vite build: `tasks.ts` deletes **only**
 `widgets/vis-2-widgets-colorpicker` and `src-widgets/build`, never the whole `widgets/` folder — the vis-1 set
 lives there and is maintained by hand.
 
 Scripts of `src-widgets` have to be called with `npx` (`cd src-widgets && npx vite …`): `npm run` only puts the
 `node_modules/.bin` of the **root** on the PATH.
 
+`widgets/vis-2-widgets-colorpicker/` is build output and not in git, so `io-package.json` sets `common.nogit: true`:
+admin and js-controller refuse an installation from GitHub, which would get the vis-1 set without the vis-2 one.
+
+### CI
+
+`ioBroker/testing-action-check` runs `npm run check` (`type-checking: true`), `npm run lint` and
+`npm run test:package`. `ioBroker/testing-action-adapter` builds and then runs only the npm scripts `test:unit` and
+`test:integration`, never `npm test`. So `check-widgets` runs in CI because it is `test:unit`. The repository
+checker skips its rules for the `adapter-tests` job (OS matrix and the like) for an `onlyWWW` adapter.
+
 ### Version and copyright
 
 The version lives in `package.json` and `io-package.json` (both handled by `release-script`) plus the header
 comment of `widgets/colorpicker.html` and the `version:` field of `vis.binds.colorpicker` in the same file.
-`tasks.js` rewrites the latter two by regex from `package.json` on every build and also moves the copyright year
-of that header to the current year (`node tasks --version` does only that), so keep those literals in a shape the
-regexes still match.
+`tasks.ts` rewrites the latter two by regex from `package.json` on every build and also moves the copyright year
+of that header to the current year (`npx tsx tasks.ts --version` does only that), so keep those literals in a shape
+the regexes still match.
 
 ### `npm run check-widgets`
 

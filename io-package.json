@@ -101,6 +101,7 @@
     "tier": 3,
     "icon": "colorpicker.png",
     "enabled": true,
+    "nogit": true,
     "mode": "none",
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-colorpicker/master/admin/colorpicker.png",
     "keywords": [
